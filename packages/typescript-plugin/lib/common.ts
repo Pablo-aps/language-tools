@@ -65,7 +65,7 @@ export function preprocessLanguageService(
 			if (!language) {
 				return result;
 			}
-			const [serviceScript, , sourceScript] = getServiceScript(language, fileName);
+			const [serviceScript, targetScript, sourceScript] = getServiceScript(language, fileName);
 			if (!serviceScript || !(sourceScript?.generated?.root instanceof VueVirtualCode)) {
 				return result;
 			}
@@ -77,6 +77,7 @@ export function preprocessLanguageService(
 					sourceScript,
 					language,
 					serviceScript,
+					targetScript,
 					result.textSpan.start,
 					result.textSpan.start + result.textSpan.length,
 					true,
@@ -96,6 +97,7 @@ export function preprocessLanguageService(
 				const generateRange2 = toGeneratedRange(
 					language,
 					serviceScript,
+					targetScript,
 					sourceScript,
 					sourceRange[1],
 					sourceRange[2],
@@ -169,7 +171,7 @@ export function preprocessLanguageService(
 			if (!language) {
 				return result;
 			}
-			const [serviceScript, , sourceScript] = getServiceScript(language, fileName);
+			const [serviceScript, targetScript, sourceScript] = getServiceScript(language, fileName);
 			if (!serviceScript || !(sourceScript?.generated?.root instanceof VueVirtualCode)) {
 				return result;
 			}
@@ -178,6 +180,7 @@ export function preprocessLanguageService(
 					sourceScript,
 					language,
 					serviceScript,
+					targetScript,
 					position,
 					() => true,
 				)
@@ -185,6 +188,7 @@ export function preprocessLanguageService(
 				const generatedOffset2 = toGeneratedOffset(
 					language,
 					serviceScript,
+					targetScript,
 					sourceScript,
 					sourceOffset[1],
 					(data: VueCodeInformation) => !!data.__importCompletion,
@@ -224,7 +228,7 @@ export function preprocessLanguageService(
 			if (!language) {
 				return result;
 			}
-			const [serviceScript, , sourceScript] = getServiceScript(language, fileName);
+			const [serviceScript, targetScript, sourceScript] = getServiceScript(language, fileName);
 			if (!serviceScript || !(sourceScript?.generated?.root instanceof VueVirtualCode)) {
 				return result;
 			}
@@ -236,6 +240,7 @@ export function preprocessLanguageService(
 						sourceScript,
 						language,
 						serviceScript,
+						targetScript,
 						diagnostic.start,
 						diagnostic.start + diagnostic.length,
 						true,
@@ -245,6 +250,7 @@ export function preprocessLanguageService(
 					const generateRange2 = toGeneratedRange(
 						language,
 						serviceScript,
+						targetScript,
 						sourceScript,
 						sourceRange[1],
 						sourceRange[2],
@@ -280,7 +286,7 @@ export function preprocessLanguageService(
 			if (!language) {
 				return result;
 			}
-			const [serviceScript, , sourceScript] = getServiceScript(language, fileName);
+			const [serviceScript, targetScript, sourceScript] = getServiceScript(language, fileName);
 			if (!serviceScript || !(sourceScript?.generated?.root instanceof VueVirtualCode)) {
 				return result;
 			}
@@ -289,6 +295,7 @@ export function preprocessLanguageService(
 					sourceScript,
 					language,
 					serviceScript,
+					targetScript,
 					start,
 					end,
 					true,
@@ -298,6 +305,7 @@ export function preprocessLanguageService(
 				const generateRange2 = toGeneratedRange(
 					language,
 					serviceScript,
+					targetScript,
 					sourceScript,
 					sourceRange[1],
 					sourceRange[2],
