@@ -21,7 +21,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           repository: volarjs/volar.js
-          ref: ci/embedded-document
+          ref: feat/2.5-plugin-model
           path: volar
       - uses: pnpm/action-setup@v6
         with:
