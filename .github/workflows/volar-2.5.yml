@@ -1,0 +1,44 @@
+name: Volar 2.5
+
+on: push
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        specs:
+          - packages/language-service/tests/**/*.spec.ts
+          - packages/language-server/tests/**/*.spec.ts
+          - packages/tsc/tests/**/*.spec.ts packages/language-core/tests/**/*.spec.ts packages/typescript-plugin/tests/**/*.spec.ts
+          - packages/component-meta/tests/**/*.spec.ts packages/component-type-helpers/tests/**/*.spec.ts packages/language-plugin-pug/tests/**/*.spec.ts extensions/*/tests/**/*.spec.ts tests/**/*.spec.ts
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: vue
+      - uses: actions/checkout@v6
+        with:
+          repository: volarjs/volar.js
+          ref: ci/embedded-document
+          path: volar
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 11.9.0
+          standalone: true
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: npx -y pnpm@9 install --frozen-lockfile && npx tsc -b
+        working-directory: volar
+      - run: pnpm install --frozen-lockfile
+        working-directory: vue
+      - run: bash .github/link.sh "$GITHUB_WORKSPACE/vue" "$GITHUB_WORKSPACE/volar" && npm run build
+        working-directory: vue
+      - run: |
+          set -f; args=(); for s in $SPECS; do args+=("$s"); done
+          node --test --test-isolation=none --test-concurrency=1 --import ./scripts/strip-node-modules-types.mjs "${args[@]}"
+        working-directory: vue
+        env:
+          SPECS: ${{ matrix.specs }}
